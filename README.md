@@ -2,6 +2,11 @@
 
 A simple demo using [Boltz-2](https://github.com/jwohlwend/boltz) to predict the structure of a protein sequence pulled from UniProt.
 
+The demo comes in two flavors:
+
+- `interactive/`: a Jupyter notebook to step through by hand
+- `batch/`: a command-line script for non-interactive runs (e.g. on a cluster or CyVerse)
+
 ## Setup
 
 Install the environment with conda:
@@ -10,12 +15,31 @@ Install the environment with conda:
 conda create -f environment.yml && conda activate boltz
 ```
 
-## Usage
+## Interactive
 
 Launch Jupyter and run `boltz_demo.ipynb` top to bottom:
 
 ```bash
-jupyter notebook boltz_demo.ipynb
+jupyter notebook interactive/boltz_demo.ipynb
 ```
 
 Outputs (input YAML, predicted structure, etc) are written to the `output/` directory.
+
+## Batch
+
+Run the script directly, passing a UniProt accession:
+
+```bash
+python batch/boltz_demo.py --uniprot-id P61626 --out-path output
+```
+
+Run `python batch/boltz_demo.py --help` for all options.
+
+### CyVerse
+
+`batch/cyverse-scripts/` has init/run scripts for a CyVerse batch application (batch-cli). Run an init script first, then the matching run script:
+
+- `init.sh` / `run.sh`: clone this repo from GitHub, then run the demo
+- `init-no-github.sh` / `run-no-github.sh`: use a copy of the repo uploaded as an input folder (`./inputs/boltz-demo`) instead of cloning it
+
+You don't need these scripts if you're running somewhere other than CyVerse.
